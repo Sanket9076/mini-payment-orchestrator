@@ -4,6 +4,6 @@ dashboard/node_modules/
 dashboard/dist/
 .idea/
 *.iml
-.vscode/
-.env
 *.log
+config.bat
+node_modules
