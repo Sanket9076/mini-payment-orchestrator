@@ -1,0 +1,9 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+dashboard/node_modules/
+dashboard/dist/
+.idea/
+*.iml
+.vscode/
+.env
+*.log
