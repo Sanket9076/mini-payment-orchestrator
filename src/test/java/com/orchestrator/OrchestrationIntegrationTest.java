@@ -131,8 +131,11 @@ class OrchestrationIntegrationTest extends IntegrationTestBase {
 
     @Test
     void circuitBreakerOpensAfterConsecutiveTimeouts() {
+        // Force all processors to time out so router attempts each one regardless of prior window scores
         processorRegistry.get("ProcessorA").updateConfig(new ProcessorConfig(0.0, 0, 0, 1.0));
-        for (int i = 0; i < 6; i++) {
+        processorRegistry.get("ProcessorB").updateConfig(new ProcessorConfig(0.0, 0, 0, 1.0));
+        processorRegistry.get("ProcessorC").updateConfig(new ProcessorConfig(0.0, 0, 0, 1.0));
+        for (int i = 0; i < 4; i++) {
             CreatePaymentRequest req = new CreatePaymentRequest(500L, "USD", "ord-cb-" + i, "tok_cb");
             restTemplate.postForEntity(
                     "/v1/payments",
