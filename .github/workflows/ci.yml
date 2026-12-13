@@ -22,7 +22,10 @@ jobs:
           cache: 'maven'
 
       - name: Build and run all unit & Testcontainers integration tests
-        run: ./mvnw -B verify
+        run: chmod +x mvnw && ./mvnw -B verify
+
+      - name: Build React dashboard
+        run: cd dashboard && npm ci && npm run build
 
       - name: Upload test reports on failure
         if: failure()
